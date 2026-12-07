@@ -1,0 +1,29 @@
+* NGSPICE file created from amplificador_OTA.ext - technology: sky130A
+
+.subckt sky130_fd_pr__nfet_01v8_lvt_GXEXX4 a_n103_n91# a_45_n91# a_n45_n179# a_n205_n265#
+X0 a_45_n91# a_n45_n179# a_n103_n91# a_n205_n265# sky130_fd_pr__nfet_01v8_lvt ad=0.2639 pd=2.4 as=0.2639 ps=2.4 w=0.91 l=0.45
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_lvt_BKRJ2H a_n45_n232# w_n241_n354# a_n103_n135# a_45_n135#
+X0 a_45_n135# a_n45_n232# a_n103_n135# w_n241_n354# sky130_fd_pr__pfet_01v8_lvt ad=0.3915 pd=3.28 as=0.3915 ps=3.28 w=1.35 l=0.45
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_lvt_NKH37L a_90_n135# w_n286_n354# a_n148_n135# a_n90_n232#
+X0 a_90_n135# a_n90_n232# a_n148_n135# w_n286_n354# sky130_fd_pr__pfet_01v8_lvt ad=0.3915 pd=3.28 as=0.3915 ps=3.28 w=1.35 l=0.9
+.ends
+
+.subckt amplificador_OTA vdd GND vin+ vin- vo
+XXM12 GND vo m1_1900_n1090# VSUBS sky130_fd_pr__nfet_01v8_lvt_GXEXX4
+XXM1 GND m1_1060_n872# m1_1060_n872# VSUBS sky130_fd_pr__nfet_01v8_lvt_GXEXX4
+XXM2 m1_1060_n872# w_690_n618# m1_900_900# m1_1060_n872# sky130_fd_pr__pfet_01v8_lvt_BKRJ2H
+XXM3 vdd w_690_n618# m1_900_900# m1_900_900# sky130_fd_pr__pfet_01v8_lvt_NKH37L
+XXM4 vin+ w_690_n618# m1_1360_n400# m1_1400_n1186# sky130_fd_pr__pfet_01v8_lvt_BKRJ2H
+XXM5 m1_1360_n400# w_690_n618# vdd m1_900_900# sky130_fd_pr__pfet_01v8_lvt_NKH37L
+XXM6 GND m1_1400_n1186# m1_1400_n1186# VSUBS sky130_fd_pr__nfet_01v8_lvt_GXEXX4
+XXM7 m1_1740_n400# w_690_n618# vdd m1_900_900# sky130_fd_pr__pfet_01v8_lvt_NKH37L
+XXM9 GND m1_1900_n1090# m1_1400_n1186# VSUBS sky130_fd_pr__nfet_01v8_lvt_GXEXX4
+XXM8 vin- w_690_n618# m1_1740_n400# m1_1900_n1090# sky130_fd_pr__pfet_01v8_lvt_BKRJ2H
+XXM10 m1_1060_n872# w_690_n618# m1_2100_n400# vo sky130_fd_pr__pfet_01v8_lvt_BKRJ2H
+XXM11 m1_2100_n400# w_690_n618# vdd m1_900_900# sky130_fd_pr__pfet_01v8_lvt_NKH37L
+.ends
+
